@@ -26,7 +26,7 @@ def iniciar_simulador():
                         conn.sendall(peso.encode('utf-8'))
                         print(f"{peso.strip()} LB")
                         time.sleep(0.1)
-                except (ConnectionResetError, BrokenPipeError):
+                except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
                     print("[SIMULADOR] Cliente desconectado.")
                     continue  # Espera otro cliente
 
